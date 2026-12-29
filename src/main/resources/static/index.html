@@ -1,10 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JobRadar — Local job tracker</title><link rel="stylesheet" href="/styles.css"></head>
-<body><main class="shell">
-<header><div><div class="eyebrow">CAREER RADAR · INDIA</div><h1>Find your next <span>opportunity.</span></h1><p class="sub">A focused job feed for Bangalore and Hyderabad.</p></div><div class="live"><i></i> AUTO-REFRESH · 5 SEC</div></header>
-<section class="stats"><article><small>TRACKED VACANCIES</small><strong id="total">—</strong><span>Across both cities</span></article><article><small>BANGALORE</small><strong id="bangalore">—</strong><span>Open listings</span></article><article><small>HYDERABAD</small><strong id="hyderabad">—</strong><span>Open listings</span></article></section>
-<section class="toolbar"><div class="search"><span>⌕</span><input id="q" placeholder="Search roles, companies or skills…"></div><select id="city"><option value="all">All locations</option><option>Bangalore</option><option>Hyderabad</option></select><button id="refresh">↻ Refresh</button></section>
-<div class="section-head"><div><h2>Latest opportunities</h2><p>New listings appear here as connected sources are synced.</p></div><span id="updated">Waiting for update</span></div>
-<section id="jobs" class="jobs"><div class="empty">Loading opportunities…</div></section>
-<footer>JobRadar MVP <span>·</span> Demo listings are clearly marked. Apply only through verified employer links.</footer>
-</main><script src="/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>CareerPulse — Find your next move</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav">
+      <a class="brand" href="/" aria-label="CareerPulse home"><span class="brand-mark">✳</span> career<span>pulse</span></a>
+      <div class="nav-right"><span class="live"><i></i> LIVE JOB FEED</span><span class="nav-note">Bengaluru · Hyderabad</span></div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+        <h1>Make your<br>next move <em>matter.</em></h1>
+        <p>Discover opportunities worth your time. Explore roles across two of India's fastest-growing tech hubs.</p>
+        <a class="jump-link" href="#opportunities">Explore opportunities <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-core"><span>CP</span><small>CAREER<br>IN MOTION</small></div>
+        <div class="float-card float-top"><span class="float-icon">↗</span><span><b>New possibilities</b><small>One search away</small></span></div>
+        <div class="float-card float-bottom"><span class="pulse-dot"></span><span><b>Stay in the loop</b><small>Feed refreshes every 5 sec</small></span></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Job statistics">
+      <article class="stat-card stat-main"><span class="stat-label">OPPORTUNITIES TRACKED</span><strong id="total">—</strong><span class="stat-foot">Across both cities <b>↗</b></span></article>
+      <article class="stat-card"><span class="stat-label">BENGALURU</span><strong id="bangalore">—</strong><span class="stat-foot">Roles in the city</span></article>
+      <article class="stat-card"><span class="stat-label">HYDERABAD</span><strong id="hyderabad">—</strong><span class="stat-foot">Roles in the city</span></article>
+    </section>
+
+    <section id="opportunities" class="opportunities">
+      <div class="section-heading"><div><div class="eyebrow">THE RIGHT ROLE IS OUT THERE</div><h2>Find your <em>fit.</em></h2><p>Search the latest opportunities and take the next step.</p></div><div class="sync-status"><span class="pulse-dot"></span><span id="updated">Connecting to live feed…</span></div></div>
+      <div class="toolbar">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Role, company or skill…" aria-label="Search jobs"></label>
+        <label class="city-select"><span>LOCATION</span><select id="city" aria-label="Filter by location"><option value="all">All locations</option><option>Bangalore</option><option>Hyderabad</option></select></label>
+        <button id="refresh" type="button"><span>↻</span> Refresh feed</button>
+      </div>
+      <section id="jobs" class="jobs" aria-live="polite"><div class="empty">Finding opportunities for you…</div></section>
+    </section>
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark">✳</span> career<span>pulse</span></a><span>Keep moving forward.</span><small>Demo listings are marked. Always verify details on the employer's official site.</small></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
