@@ -9,20 +9,29 @@ import java.util.Map;
 @CrossOrigin
 public class JobController {
     private final JobRepository jobs;
-    public JobController(JobRepository jobs) { this.jobs = jobs; }
+
+    public JobController(JobRepository jobs) {
+        this.jobs = jobs;
+    }
 
     @GetMapping
-    public List<Job> list(@RequestParam(required=false) String city,
-                          @RequestParam(required=false) String q) {
+    public List<Job> list(@RequestParam(required = false) String city,
+                          @RequestParam(required = false) String q) {
         return jobs.search(blankToNull(city), blankToNull(q));
     }
+
     @GetMapping("/stats")
     public Map<String, Long> stats() {
-        return Map.of("total", jobs.count(),
-          "bangalore", jobs.search("Bangalore", null).size(),
-          "hyderabad", jobs.search("Hyderabad", null).size());
+        return Map.of(
+            "total", jobs.count(),
+            "bangalore", (long) jobs.search("Bangalore", null).size(),
+            "hyderabad", (long) jobs.search("Hyderabad", null).size()
+        );
     }
+
     private String blankToNull(String value) {
-        return value == null || value.isBlank() || value.equalsIgnoreCase("all") ? null : value.trim();
+        return value == null || value.isBlank() || value.equalsIgnoreCase("all")
+            ? null
+            : value.trim();
     }
 }
